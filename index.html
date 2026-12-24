@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Resume Builder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bar no-print">
+    <select id="template" onchange="update()">
+      <option value="classic">Classic</option>
+      <option value="modern">Modern</option>
+    </select>
+    <select id="font" onchange="update()">
+      <option value="sans">Sans</option>
+      <option value="serif">Serif</option>
+    </select>
+    <input type="color" id="color" value="#2563eb" onchange="update()">
+    <button onclick="window.print()">PDF</button>
+  </div>
+
+  <div class="main">
+    <div class="form no-print">
+      <h3>Personal Details</h3>
+      <input id="name" placeholder="Name" oninput="update()">
+      <input id="role" placeholder="Role" oninput="update()">
+      <input id="email" placeholder="Email" oninput="update()">
+      <input id="phone" placeholder="Phone" oninput="update()">
+      <textarea id="summary" placeholder="Summary" oninput="update()"></textarea>
+
+      <h3>Education</h3>
+      <div id="edu-list"></div>
+      <button onclick="addBox('edu-list')">+ Add</button>
+
+      <h3>Experience</h3>
+      <div id="exp-list"></div>
+      <button onclick="addBox('exp-list')">+ Add</button>
+
+      <h3>Projects</h3>
+      <div id="proj-list"></div>
+      <button onclick="addBox('proj-list')">+ Add</button>
+
+      <h3>Skills</h3>
+      <input id="skills" placeholder="Skills" oninput="update()">
+    </div>
+
+    <div id="resume" class="resume classic sans">
+      <div class="head">
+        <h1 id="r-name">Your Name</h1>
+        <p id="r-role">Role</p>
+        <p id="r-contact"></p>
+      </div>
+      <h4>Summary</h4>
+      <p id="r-summary"></p>
+      <h4>Education</h4>
+      <div id="r-edu"></div>
+      <h4>Experience</h4>
+      <div id="r-exp"></div>
+      <h4>Projects</h4>
+      <div id="r-proj"></div>
+      <h4>Skills</h4>
+      <p id="r-skills"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
